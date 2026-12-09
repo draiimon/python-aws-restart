@@ -1,14 +1,8 @@
 # PYTHON AWS/RESTART
 
-My Python learning activities and hands-on labs from the AWS re/Start program.
+Beginner-friendly practice files for the AWS re/Start Python labs.
 
-## Topics
-- Programming Introduction
-- AWS Cloud9
-- Python Fundamentals
-- Python Hands-on Labs
-
-## Environment
-- WSL Ubuntu
-- Python 3
-- Git and GitHub
+- Each lab has its own folder.
+- Code uses basic Python and casual comments.
+- Run a file with `python3 filename.py`.
+- These are local WSL practice files. Pushing them to GitHub does not submit or mark the Vocareum lab complete.
