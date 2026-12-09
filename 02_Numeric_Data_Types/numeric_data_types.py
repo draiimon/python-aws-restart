@@ -1,19 +1,30 @@
-# Trying basic number types
+print("Python has three numeric types: int, float, and complex")
 
-myInteger = 10
-myFloat = 3.14
-myComplex = 2 + 3j
-myBoolean = True
+# Exercise 2: int
+myValue=1
+print(myValue)
+print(type(myValue))
+print(str(myValue) + " is of the data type " + str(type(myValue)))
 
-print(myInteger, type(myInteger))
-print(myFloat, type(myFloat))
-print(myComplex, type(myComplex))
-print(myBoolean, type(myBoolean))
+# Exercise 3: float
+myValue=3.14
+print(myValue)
+print(type(myValue))
+print(str(myValue) + " is of the data type " + str(type(myValue)))
 
-print(10 + 5)
-print(10 - 5)
-print(10 * 5)
-print(10 / 5)
-print(10 // 3)
-print(10 % 3)
-print(2 ** 3)
+# Exercise 4: complex
+myValue=5j
+print(myValue)
+print(type(myValue))
+print(str(myValue) + " is of the data type " + str(type(myValue)))
+
+# Exercise 5: bool
+myValue=True
+print(myValue)
+print(type(myValue))
+print(str(myValue) + " is of the data type " + str(type(myValue)))
+
+myValue=False
+print(myValue)
+print(type(myValue))
+print(str(myValue) + " is of the data type " + str(type(myValue)))

@@ -1,11 +1,28 @@
-# Counting amino acids in the insulin sequence
+# Python3.11
+# Coding: utf-8
 
+# Store the human preproinsulin sequence in a variable called preproinsulin:
 preproInsulin = "malwmrllpllallalwgpdpaaafvnqhlcgshlvealylvcgergffytpktrreaedlqvgqvelgggpgagslqplalegslqkrgiveqcctsicslyqlenycn"
-insulin = preproInsulin[24:54] + preproInsulin[89:110]
 
-aminoAcids = ["A", "C", "D", "E", "F", "G", "H", "I", "K", "L",
-              "M", "N", "P", "Q", "R", "S", "T", "V", "W", "Y"]
+# Store the remaining sequence elements of human insulin in variables:
+lsInsulin = "malwmrllpllallalwgpdpaaa"
+bInsulin = "fvnqhlcgshlvealylvcgergffytpkt"
+aInsulin = "giveqcctsicslyqlenycn"
+cInsulin = "rreaedlqvgqvelgggpgagslqplalegslqkr"
+insulin = bInsulin + aInsulin
 
-for aminoAcid in aminoAcids:
-    count = insulin.upper().count(aminoAcid)
-    print("{}: {}".format(aminoAcid, count))
+pKR = {'y':10.07,'c': 8.18,'k':10.53,'h':6.00,'r':12.48,'d':3.65,'e':4.25}
+
+# Exercise 2: count the amino acids that contribute to net charge
+seqCount = ({x: float(insulin.upper().count(x.upper())) for x in ['y','c','k','h','r','d','e']})
+
+# Exercise 3: calculate net charge for pH values from 0 through 14
+pH = 0
+while (pH <= 14):
+    netCharge = (
+        +(sum({x: ((seqCount[x]*(10**pKR[x]))/((10**pH)+(10**pKR[x]))) \
+        for x in ['k','h','r']}.values()))
+        -(sum({x: ((seqCount[x]*(10**pH))/((10**pH)+(10**pKR[x]))) \
+        for x in ['y','c','d','e']}.values())))
+    print('{0:.2f}'.format(pH), netCharge)
+    pH +=1
